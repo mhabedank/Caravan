@@ -85,6 +85,10 @@ checked in this repository are marked `ASSUMPTION` or `[UNVERIFIED]`.
 | stm32h743 | 1024 | "RM0433, system RAM map" | split across regions: AXI SRAM 512 KB, SRAM1–3 288 KB, SRAM4 64 KB, DTCM 128 KB, ITCM 64 KB (+ backup) — ASSUMPTION from RM0433 memory map, `[UNVERIFIED]` (medium). A default CubeIDE linker script places `.bss` in DTCM (128 KB) — ASSUMPTION (low). The largest contiguous block is therefore at most 512 KB, and possibly 128 KB with the default script. |
 | s32k144 | 64 | "data sheet, SRAM; the 4 KB FlexRAM is excluded" | SRAM_L 32 KB + SRAM_U 28 KB, per the review, which marks this split itself as not verified (§7). 32 + 28 = 60 ≠ 64: the file and the review disagree by 4 KB. [source: review §7] (low) |
 
+- **Flash has the same gap.** The esp32 file states 4,096 KB (the module's flash); the tutorial's
+  firmware links into an application partition of 1,048,576 B (`estimated`, linker figure,
+  tutorial03 l. 83). The review asks for `app_flash_kb` beside the RAM figures (P2). The roadmap row
+  names only RAM. [source] (high, cited)
 - **Documentation contradicts the files**: `docs/ref/boards.md` l. 81 defines `ram_kb` as "The RAM
   available to firmware", while every board file cites the chip total. [source] (high, cited)
 - **The arena must be one contiguous buffer**: TFLM takes one `uint8_t*` arena; the shipped firmware
