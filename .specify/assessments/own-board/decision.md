@@ -58,4 +58,10 @@ specification: the roadmap already plans the item for v0.1 and the joint review 
   - What `caravan boards` shows with and without a manifest argument.
   - Whether `init` offers project boards from an existing board file now and writes them later,
     after amendment (b).
-  - Coordination with `board-memory-figures` on `targets/schema.py`.
+  - Coordination with `board-memory-figures` on `targets/schema.py`. That assessment (verdict go,
+    option A, PR #34) adds usable RAM, the largest contiguous RAM region and application flash,
+    each with its own source. Whether they are required or optional is its open question Q5
+    (`.specify/assessments/board-memory-figures/decision.md`). This assessment fixes nothing
+    there: a board of one's own follows the shared schema, so Q5's answer applies to project
+    board files as it does to shipped ones. If the fields become required, every project board
+    must carry them, and the rewritten how-to must say where to find them.
