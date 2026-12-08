@@ -38,7 +38,8 @@ a reference, and the bound is removed when it is fixed upstream.
 
 ## Working on a feature
 
-The repository follows a spec-driven flow; artefacts live under `specs/<nnn>-<name>/`.
+The repository follows a spec-driven flow; artefacts live under `specs/<nnn>-<name>/`. Claude Code
+sessions follow [`CLAUDE.md`](CLAUDE.md), which sets out their roles and handoffs.
 
 ```bash
 uv sync
