@@ -1,17 +1,16 @@
 {
   "integration": "claude",
-  "version": "1.2.3.dev0",
-  "installed_at": "2026-10-22T09:56:46.131343+00:00",
+  "version": "1.4.10.dev0",
+  "installed_at": "2026-12-08T21:50:50.112801+00:00",
   "files": {
-    ".claude/skills/speckit-analyze/SKILL.md": "3237cd827194efaf6bb06ba05ef9bc1a703a223d362f5e34d0558c5a38ae34d0",
-    ".claude/skills/speckit-clarify/SKILL.md": "164f49ef87cb2e922585316f5281b455a8e1940b1efd25317d517a567acae472",
-    ".claude/skills/speckit-constitution/SKILL.md": "60c27f3962e78edf204b2b2e7cba91a616980860b61d6bf2051dc6965d483dda",
-    ".claude/skills/speckit-implement/SKILL.md": "7186d59488f89dcf23abd17baed118b05c242d4f62f1de3f9f44625a2b1728f0",
-    ".claude/skills/speckit-converge/SKILL.md": "9f93c1d573592f146670202210128ed24a9d75c92133951b19a2bb0e34eac13b",
-    ".claude/skills/speckit-plan/SKILL.md": "9e97fc0b4ce895c70a1ea720dc0377618c23e27c83ecf4d87b6e0f6c323790a4",
-    ".claude/skills/speckit-checklist/SKILL.md": "5dc436df0c727e9078bf182dd385e5cb1b60ee67ebe644d3f659ec12e3b78abb",
-    ".claude/skills/speckit-specify/SKILL.md": "d4d93f2444355136e78bb533988aa2dd560dc4b258f4923f67b1a437e7de38f8",
-    ".claude/skills/speckit-tasks/SKILL.md": "d148aeda1011260c4465c5f105fa1e045a0b0224ccb3e6e0c1ec32c732cae1ae",
-    ".claude/skills/speckit-taskstoissues/SKILL.md": "471edc95cb41acdc18d4ab3c0f024334bbc4bac9936f955dde30fc3cb9d77473"
+    ".claude/skills/speckit-analyze/SKILL.md": "55b810b3084e8dd64f59c2aab5d5e94980bbc71764c5a61f6f22b7e01094812d",
+    ".claude/skills/speckit-clarify/SKILL.md": "e4b00302491799e30aea4af4824bca875b7e0648022865658da1b9a97f77fe64",
+    ".claude/skills/speckit-constitution/SKILL.md": "2f011219d63bdfe3932604fb2f860ba45f5795810d24a9491c1633fb882ee9f3",
+    ".claude/skills/speckit-implement/SKILL.md": "8def35c1f6a4eea0c9988571148eb0ae0561dcbb1450504197f7b632d5e15d67",
+    ".claude/skills/speckit-converge/SKILL.md": "2b62303c85aa7014c00db1414058f308b3e25ab8a6bcee3391b81d1542f4a402",
+    ".claude/skills/speckit-plan/SKILL.md": "47d39430a1e98e113668b6c1ee53c8bef0ea5eaa6f1aadc50d741cb8ef81faf5",
+    ".claude/skills/speckit-checklist/SKILL.md": "9f1e0a5e02b042262ec373135758dc63f095814fe7d9d57768a504efb7c06318",
+    ".claude/skills/speckit-specify/SKILL.md": "66e6c13f9421a6115adfe18011042933d8fbcd21735c2123ce74a8e562f712de",
+    ".claude/skills/speckit-tasks/SKILL.md": "48d2deaaaa58a615a4c51a7f661264555372030f6eee4767e3dfaece3f156bc0"
   }
 }
