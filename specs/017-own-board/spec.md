@@ -338,9 +338,13 @@ its identifier.
 - **Schema version.** This feature plans `caravan/v0.4` on its own. If Features decides that
   `board-memory-figures` or `init-edit-manifest` share the bump, the version string in this spec
   changes and nothing else does. Features will be asked once those verdicts exist.
-- **Board schema unchanged.** Memory figures beyond RAM and flash belong to `board-memory-figures`.
-  Both features touch the board schema module; whichever lands second rebases. This feature does
-  not change the board description's fields.
+- **Board schema unchanged; split with Spec 018.** Features decided on 2026-12-08: Spec 018
+  (`board-memory-figures`) owns the new board description fields (usable RAM, largest contiguous
+  region, application flash, their S-1 coverage, whether they are required or optional). This
+  feature owns the manifest field for project boards and the bump to `caravan/v0.4`. Project boards
+  are checked by exactly the same board rules and so take over 018's fields without board-field
+  logic of their own. Whichever of the two merges second rebases onto the other. Features passes on
+  018's required-or-optional decision.
 - **Fingerprint over bytes.** The fingerprint and the cache key use the file's bytes, so a change
   to a comment also recomputes fit and export. This is the cautious side of Principle III and costs
   seconds.
