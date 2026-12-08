@@ -19,7 +19,7 @@ rather than the large one.
 ## Origin & Context
 
 - **Raised by**: the owner, 2026-12-08
-- **Trigger**: [NEEDS CLARIFICATION: what prompted the change — hardware on hand, cost, audience, tutorial]
+- **Trigger**: the board is on the owner's bench ("liegt auf dem Tisch"), answered 2026-12-08
 
 ## Touches (named by "Release", not yet checked)
 
@@ -31,8 +31,11 @@ rather than the large one.
 
 ## First-Glance Unknowns
 
-- [NEEDS CLARIFICATION: which NodeMCU exactly — ESP8266 or ESP32 based, and which board ("the small one", e.g. which revision / width)]
-- [NEEDS CLARIFICATION: what "default board" means — the tutorial's board, the board `init` proposes, the board guide, the compatibility page's reference, or all of these]
-- [NEEDS CLARIFICATION: what happens to the current default and to the LoRa32 guide and its board runs]
-- [NEEDS CLARIFICATION: whether TFLM and esp-nn run on the chosen chip within its RAM and flash (Technical Baseline, Principle V)]
-- [NEEDS CLARIFICATION: whether it needs a constitution amendment or only a roadmap change]
+- Which NodeMCU: **answered** 2026-12-08 — the ESP8266 NodeMCU v2 "Amica" (the narrow one; the
+  wide v3 "LoLin" is "the big one").
+- What "default board" means: **answered** 2026-12-08 — all four: the board of tutorial part 3, a
+  shipped board description, the board `init` proposes, and the board of the first board run.
+- The current default and the LoRa32 guide: **answered** 2026-12-08 — both are replaced; the
+  tutorial and the guide show only the NodeMCU.
+- Whether TFLM and esp-nn run on the chosen chip within its RAM and flash: taken up in `research.md`
+- Whether it needs a constitution amendment or only a roadmap change: taken up in `decision.md`
