@@ -238,11 +238,12 @@ firmware workflow fail; search the published site for the ESP32 or LoRa32 as a b
   decision, not this feature's.
 - Latency, throughput, energy, Wi-Fi and OTA are out of scope; a board run holds no timing.
 - Accelerated kernels for the ESP8266 are out of scope; every operator runs on reference kernels.
-- `esp32.yaml` stays shipped (FR-012). Whether `examples/esp32` and `examples/lora32` stay in the
-  repository off the site is recorded on the roadmap by Release, not decided here.
+- `esp32.yaml` stays shipped (FR-012). `examples/esp32` and `examples/lora32` stay in the
+  repository but leave the site (owner, 2026-12-08, relayed by Features; roadmap line in PR #42).
+- The Amica as default board belongs to v0.1 (owner, 2026-12-08, relayed by Features).
 - Spec 018 (PR #37) defines the memory figure fields; P2 is planned after its merge or rebased onto
   it. Spec 017 (PR #36) is the route for project boards; the Amica becomes a shipped board here.
-- Spec 009's open T047/T048 (LoRa32 run): whether they are dropped is the owner's decision; this
-  feature does not run the LoRa32.
+- Spec 009's T047/T048 (LoRa32 run) are dropped (owner, 2026-12-08, relayed by Features). The Amica
+  run of this feature is the project's first board run.
 - The board run needs the owner's computer through Remote Control; the session asks when it is
   time.
