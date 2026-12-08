@@ -55,7 +55,7 @@ gate and is handed to the Features group as its own spec.
 
 **The default board becomes the Amica, 2026-12-08.** The owner's own board, an ESP8266 NodeMCU v2
 "Amica", becomes the board the site runs and recommends first. The switch waits for a run of the
-tutorial model on it, recorded as `measured`; if no maintained TFLM build for the ESP8266 exists or
+tutorial model on it, recorded as `measured`; if no maintained build of TensorFlow Lite for Microcontrollers exists for the ESP8266 or
 the model does not fit, it stops there and goes back to the owner. The first recorded board run is
 the Amica's; the board run planned before it is dropped. The earlier board examples stay in the
 repository and off the site.
