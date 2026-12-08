@@ -44,6 +44,14 @@ points at the how-to for anything else.
   feature 015 (PR #30) both implement `caravan/v0.3`. Whether the bump is shared with the sister
   items `board-memory-figures` and `init-edit-manifest` is for Features to order once their
   verdicts exist; until then this feature plans `v0.4` on its own (see Assumptions).
+- Q: What is the new field called and where does it live? → A: `export.boards`, beside
+  `export.targets`, whose identifiers it makes valid.
+- Q: Does `caravan init` offer project boards in this feature? → A: No. `init` keeps offering the
+  shipped boards and points at the how-to, which now describes the project path. It writes no board
+  file.
+- Q: Which named board or model drives this (Principle X)? → A: The NodeMCU (ESP8266), the board
+  the zoo measured `pace-cnn` on and for which Caravan has no description. Its board file is the
+  acceptance example.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -63,8 +71,8 @@ flash and accelerator.
 
 **Acceptance Scenarios**:
 
-1. **Given** a manifest that names a project board file `boards/stm32f746.yaml` and lists
-   `stm32f746` in `export.targets`, **When** the author runs `caravan validate`, **Then** the
+1. **Given** a manifest that names a project board file `boards/nodemcu-esp8266.yaml` and lists
+   `nodemcu-esp8266` in `export.targets`, **When** the author runs `caravan validate`, **Then** the
    manifest is accepted.
 2. **Given** the same manifest without the board file named, **When** the author runs
    `caravan validate`, **Then** it is refused under B-1 at `export.targets[<index>]`, as today.
@@ -95,7 +103,7 @@ compare the rule ID and the reported location with the same fault in a board loa
 
 1. **Given** a project board without a source for `ram_kb`, **When** the manifest is validated,
    **Then** it is refused under S-1, and the message names the board file.
-2. **Given** a project board whose `board` value is `f746` in a file named `stm32f746.yaml`,
+2. **Given** a project board whose `board` value is `nodemcu` in a file named `nodemcu-esp8266.yaml`,
    **When** the manifest is validated, **Then** it is refused, saying the identifier must equal the
    file name.
 3. **Given** a manifest naming a board file that does not exist, **When** it is validated, **Then**
@@ -182,26 +190,22 @@ origin.
 
 ---
 
-### User Story 6 - `caravan init` offers project boards it is shown (Priority: P3)
+### User Story 6 - `caravan init` points at the project path (Priority: P3)
 
-When `caravan init` asks which boards the model must run on, it can offer a project board as well
-as the shipped ones, under the conditions clarified below. It does not write board files.
+When `caravan init` asks which boards the model must run on, it offers the shipped boards as today.
+For a board not in that list it points at the how-to, which now describes adding a board file next
+to the manifest from a released install. `init` neither offers nor writes project boards in this
+feature (clarified 2026-12-08).
 
-**Why this priority**: Useful, but `init` already works for shipped boards and points at the
-how-to; the core value is reachable without it.
+**Why this priority**: The pointer already exists; only the page behind it changes.
 
-**Independent Test**: Run `caravan init` in the way clarified below and check that the board
-question lists the project board with its origin and that the written manifest names its file and
-its identifier.
+**Independent Test**: Run `caravan init`, reach the board question, and check that the offered set
+is the shipped set and that the pointer leads to the project path in the how-to.
 
 **Acceptance Scenarios**:
 
-1. **Given** a project board file and the condition clarified below, **When** `init` asks for
-   boards, **Then** the project board is offered next to the shipped ones, marked as a project
-   board. [NEEDS CLARIFICATION: How does `init` learn of a project board? Directory search
-   without a manifest is out of scope; options are an `init` option naming a board file, offering
-   only when editing an existing manifest (`init-edit-manifest`), or not offering project boards
-   in this feature at all.]
+1. **Given** any `init` session, **When** it asks for boards, **Then** it offers exactly the
+   shipped boards and points at `docs/howto/add-a-board.md`.
 2. **Given** any `init` session, **When** it ends, **Then** no board file has been written.
 
 ---
@@ -235,9 +239,8 @@ its identifier.
 **The field and the schema**
 
 - **FR-001**: The manifest MUST accept a new optional field that lists one or more board
-  description files, each a path relative to the manifest file, resolved as `dataset.path` is.
-  [NEEDS CLARIFICATION: The field's name and place — under `export` beside `targets` (e.g.
-  `export.boards`), or at top level (e.g. `boards`)?]
+  description files, each a path relative to the manifest file, resolved as `dataset.path` is. The
+  field is `export.boards`, beside `export.targets`.
 - **FR-002**: The schema version MUST become `caravan/v0.4`, with a change note in the manifest
   change log naming the new field and the edit an author makes (change `apiVersion`; nothing else
   is required of a manifest without project boards).
@@ -290,8 +293,8 @@ its identifier.
 - **FR-018**: `caravan boards` given a manifest MUST list that manifest's combined set, each entry
   marked with its origin; it MUST fail with the validation rule ID if a project board is invalid.
 - **FR-019**: `caravan init` MUST NOT write board description files in this feature
-  (Principle XII amendment (b) is the owner's decision). Whether and how it offers existing project
-  boards follows the clarification under User Story 6.
+  (Principle XII amendment (b) is the owner's decision) and MUST NOT offer project boards; it keeps
+  offering the shipped set and pointing at the how-to.
 
 **Documentation**
 
@@ -350,12 +353,14 @@ its identifier.
   seconds.
 - **Shipped boards in the key.** Including shipped board content in the key is harmless (it changes
   only with the tool version, which is already in the key) and keeps one rule for all boards.
-- **Driver (Principle X).** The decision accepts the v0.1 roadmap item and Principle VII's explicit
-  provision for third-party boards as the justification; no specific board or model is named in the
-  assessment. [NEEDS CLARIFICATION: Is there a named board or model that drives this (Principle X),
-  to be used as the acceptance example? If none, the example uses a fictional part clearly marked
-  as such.]
-- **Out of scope**: memory figures in the board schema (`board-memory-figures`); `init` writing a
+- **Driver (Principle X).** The owner named the NodeMCU (2026-12-08). The model is `pace-cnn`:
+  the mobility model zoo measured it on an ESP8266, and the port in feature 007
+  (`specs/007-release-0-1-0/tasks.md`, T035) records that Caravan has no board description for it.
+  The NodeMCU board meant is the classic ESP8266 one (ESP-12E module). The ESP32-based
+  "NodeMCU-32S" is already covered by the shipped `esp32`. A NodeMCU board file with sources per
+  S-1 (no accelerated kernels, `emulator: null` with the reason) is the acceptance example. It
+  stays a project file in tests and in the how-to and does not become a shipped board.
+- **Out of scope**: `init` offering project boards; memory figures in the board schema (`board-memory-figures`); `init` writing a
   board file; project kernel libraries; replacing shipped boards; searching a directory for boards
   without a manifest; new shipped boards; a board catalogue; widening the list of known emulator
   platforms.

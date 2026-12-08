@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,9 +31,9 @@
 
 ## Notes
 
-- Three [NEEDS CLARIFICATION] markers remain, all handed over as open questions by the assessment
-  and reserved for the owner: the field's name and place (FR-001), how `init` learns of a project
-  board (User Story 6), and a named driver board or model (Principle X, Assumptions).
+- The three open questions were answered by the owner on 2026-12-08 and recorded under
+  Clarifications: field `export.boards`; `init` offers no project boards in this feature; driver is
+  the NodeMCU (ESP8266), the board the zoo measured `pace-cnn` on.
 - Terms such as "cache key", "fit check", "run report" and stage names are the product's own
   user-facing vocabulary (CLI, reports, reference docs), not implementation choices.
 - The schema-version question is resolved for now (`caravan/v0.4` alone); Features is to be asked
