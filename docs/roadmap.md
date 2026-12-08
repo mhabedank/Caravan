@@ -44,6 +44,7 @@ YAML like the zoo's.
 | Editing an existing manifest with `caravan init`, keeping its comments and layout | v0.1 | **in progress** since 2026-12-08 | the owner, 2026-11-16; needs its own amendment |
 | A board of one's own, described next to the manifest | v0.1 | **in progress** since 2026-12-08 | the joint review of 2026-11-16 |
 | Usable RAM, the largest contiguous block and an arena estimate per board, in place of whole-chip figures | v0.1 | **in progress** since 2026-12-08 | the joint review of 2026-11-16; replaces the lower bounds `init` shows |
+| The ESP8266 NodeMCU v2 "Amica" as the default board: a run of the tutorial model on it first, then its board description, tutorial part 3, the proposal of `caravan init` and the firmware build before every release | v0.1 | **in progress** since 2026-12-08 | the owner, 2026-12-08 |
 
 **The training run leaves pull-request CI, 2026-12-08.** The owner, the only developer, decided that the
 `train` job runs on a push to `main`, on release tags and by hand only; before a merge the training run
@@ -51,6 +52,13 @@ happens locally and is recorded in the local validation. The job took 10 to 15 m
 seconds for every other job, and a change to `.gitignore` alone started it. Accepted with it: a training
 failure shows on `main`, not on the pull request. It needs an amendment of the continuous-integration
 gate and is handed to the Features group as its own spec.
+
+**The default board becomes the Amica, 2026-12-08.** The owner's own board, an ESP8266 NodeMCU v2
+"Amica", becomes the board the site runs and recommends first. The switch waits for a run of the
+tutorial model on it, recorded as `measured`; if no maintained TFLM build for the ESP8266 exists or
+the model does not fit, it stops there and goes back to the owner. With it the planned LoRa32 board
+run is dropped: the first recorded board run is the Amica's. `examples/esp32` and `examples/lora32`
+stay in the repository and off the site.
 
 **The goal for rc3, 2026-10-26.** In the owner's words: complete documentation, "eine kleine
 Landingpage, dann Dokumentation der Schnittstelle, also wie funktioniert die CLI, wie funktioniert
