@@ -30,3 +30,5 @@ Thumbs.db
 .vscode/
 # The documentation site, built by sphinx-build (feature 009).
 _site/
+# Spec Kit extension catalog cache, rewritten on every catalog lookup.
+.specify/extensions/.cache/
