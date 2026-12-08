@@ -41,9 +41,9 @@ YAML like the zoo's.
 | Windows that know their recordings: windows inside each file, a split by recording or block by default, overlapping windows, a label rule per window; manifest `caravan/v0.3` | v0.1 | **delivered** in 0.1.0rc5 | the joint review of 2026-11-16 |
 | `caravan init`: a first manifest from the data, with the window table, a drawing of the network and memory per board | v0.1 | **built**, merged 2026-11-17 | the owner, 2026-11-16 and 2026-11-17; delivered with the next release |
 | `caravan init` proposes the whole manifest at once: a certainty per item, only the boards and what it is unsure of asked, `--yes`, never a question without a terminal, `--json`, an optional `AGENTS.md`; the line mode is the only interface | v0.1 | **built**, merged 2026-12-08 | the owner, 2026-11-24; delivered with the next release |
-| Editing an existing manifest with `caravan init`, keeping its comments and layout | v0.1 | planned | the owner, 2026-11-16; needs its own amendment |
-| A board of one's own, described next to the manifest | v0.1 | planned | the joint review of 2026-11-16 |
-| Usable RAM, the largest contiguous block and an arena estimate per board, in place of whole-chip figures | v0.1 | planned | the joint review of 2026-11-16; replaces the lower bounds `init` shows |
+| Editing an existing manifest with `caravan init`, keeping its comments and layout | v0.1 | **in progress** since 2026-12-08 | the owner, 2026-11-16; needs its own amendment |
+| A board of one's own, described next to the manifest | v0.1 | **in progress** since 2026-12-08 | the joint review of 2026-11-16 |
+| Usable RAM, the largest contiguous block and an arena estimate per board, in place of whole-chip figures | v0.1 | **in progress** since 2026-12-08 | the joint review of 2026-11-16; replaces the lower bounds `init` shows |
 
 **The training run leaves pull-request CI, 2026-12-08.** The owner, the only developer, decided that the
 `train` job runs on a push to `main`, on release tags and by hand only; before a merge the training run
