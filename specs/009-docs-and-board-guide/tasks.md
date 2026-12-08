@@ -467,21 +467,25 @@ fixture reaching `caravan export` by following the guide.
 
 ## Phase 8: After the merge — owner and board (not part of the PR)
 
-- [ ] T047 [US1] The owner follows `docs/guides/lora32.md` from an empty directory on their LoRa32
-  (quickstart §4).
-  - Record whether it took at most two hours (SC-001).
-  - Record the agreement and `max_score_diff_steps` (SC-002).
-  - Every defect found is fixed in Caravan per FR-008, in a follow-up PR.
-- [ ] T048 [US3] Commit the run record as `docs/board-runs/<date>-lora32.md` and list it in
-  `docs/board-runs/index.md`. Update the `esp32` row of `docs/compatibility.md` to `measured`, on a
-  LoRa32 with that date (SC-008).
+- [ ] ~~T047~~ **Dropped (owner, 2026-12-08).** The board was to be a LoRa32 following the board
+  guide (quickstart §4, SC-001, SC-002). The default board is now the ESP8266 NodeMCU v2 "Amica",
+  and the first board run belongs to Spec 021 (`nodemcu-default-board`). `examples/lora32/` and
+  `examples/esp32/` stay in the repository but leave the site.
+- [ ] ~~T048~~ **Dropped (owner, 2026-12-08)**, with T047. The first run record under
+  `docs/ref/board-runs/` and the first `measured` row on `docs/ref/compatibility.md` (SC-008) come
+  from the Amica run of Spec 021.
 - [ ] T049 [US4] The owner carries out one project of their own to the board with the site only
   (SC-007). Defects are fixed or listed under "Known limits" on the compatibility page.
-- [ ] T050 The owner sets Settings → Pages → Source to "GitHub Actions" (research R2). After that,
+- [X] T050 The owner sets Settings → Pages → Source to "GitHub Actions" (research R2). After that,
   dispatch `docs.yml` once with the latest release tag (quickstart §6).
+  - Done: the owner confirmed the Pages source on 2026-12-08. `docs.yml` was dispatched on
+    2026-11-01 and succeeded.
 - [ ] T051 Needs T050 first: the release workflow's docs job fails while Pages is not set to
   "GitHub Actions". On the owner's go-ahead only: release `v0.1.0rc3` (version bump PR, release workflow).
   The release now builds the firmware before publishing and deploys the site after.
+  - Note (2026-12-08): `v0.1.0rc3`, `rc4` and `rc5` are already published. This task now means
+    the next release; its version is set by the Release session, and it still needs the owner's
+    go-ahead.
 
 ---
 
