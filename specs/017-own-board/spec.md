@@ -358,8 +358,11 @@ is the shipped set and that the pointer leads to the project path in the how-to.
   (`specs/007-release-0-1-0/tasks.md`, T035) records that Caravan has no board description for it.
   The NodeMCU board meant is the classic ESP8266 one (ESP-12E module). The ESP32-based
   "NodeMCU-32S" is already covered by the shipped `esp32`. A NodeMCU board file with sources per
-  S-1 (no accelerated kernels, `emulator: null` with the reason) is the acceptance example. It
-  stays a project file in tests and in the how-to and does not become a shipped board.
+  S-1 (no accelerated kernels, `emulator: null` with the reason) is the acceptance example.
+  017 adds no shipped boards; the NodeMCU comes as a shipped board through Spec 021
+  (`nodemcu-default-board`). Once 021 ships it, the acceptance example must not reuse its
+  identifier (the collision rule, FR-007); the example's identifier is settled in the plan
+  against 021's.
 - **Out of scope**: `init` offering project boards; memory figures in the board schema (`board-memory-figures`); `init` writing a
   board file; project kernel libraries; replacing shipped boards; searching a directory for boards
   without a manifest; new shipped boards; a board catalogue; widening the list of known emulator
