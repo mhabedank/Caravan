@@ -42,12 +42,18 @@ curl -L -o data/readings.csv https://mhabedank.github.io/Caravan/_static/data/re
 One row per time step, oldest first, one header row. An empty cell is a missing reading. Your own
 file takes the same shape: Caravan reads it, records its digest, and asks nothing more of it.
 
+:::{tip}
+You can also let {cmd}`caravan init` write the manifest: it reads the columns of your table,
+proposes a type for each with the reason, and asks for the rest. Below it is written by hand, so you
+see every line.
+:::
+
 ## The manifest
 
 ```bash
 # step: own-columns
 cat > manifest.yaml <<'YAML'
-apiVersion: caravan/v0.2
+apiVersion: caravan/v0.3
 
 model:
   name: machine-health
@@ -109,8 +115,8 @@ is what you are willing to lose by making the model 8-bit. This is the {term}`bu
 
 **{mf}`window_size <preprocessing.window_size>`: `16`.** Sixteen consecutive rows are one
 {term}`window`, one sample. Choose it from the physics — how many time steps it takes to see the
-thing you want to recognise — not from the model. Windows never overlap, and a window whose rows
-disagree about `state` is discarded and counted, which is why the table above comes in stretches
+thing you want to recognise — not from the model. By default windows do not overlap, and a window
+whose rows disagree about `state` is discarded and counted, which is why the table above comes in stretches
 rather than alternating row by row. Label stretches of time, not rows.
 
 **The {term}`template`.** `mlp` is a multilayer perceptron: dense layers over the whole window, and
