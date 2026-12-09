@@ -42,7 +42,7 @@
 
 ## Phase 5: User Story 3 — the training is run before the merge and recorded (P2)
 
-- [ ] T008 [US3] Run the local validation of `specs/016-ci-train-on-main/quickstart.md` §2 on the
+- [X] T008 [US3] Run the local validation of `specs/016-ci-train-on-main/quickstart.md` §2 on the
       head commit, including the whole suite with `train,verify` on 3.13; record each environment
       as in `data-model.md` (Local-validation record: commit, environment, command, result,
       duration, machine) under "Local validation" below, labelled `measured`.
@@ -60,7 +60,7 @@
 
 ## Phase 7: Polish
 
-- [ ] T012 Re-run the plan's constitution check against the result; read the amended constitution
+- [X] T012 Re-run the plan's constitution check against the result; read the amended constitution
       beside `ci.yml` (SC-005).
 - [ ] T013 Commit, push, open one draft PR with the local-validation record; after its CI run,
       record the measured wall time and minutes of `ci.yml` on the PR (SC-001, SC-002).
@@ -93,4 +93,19 @@ compliant. All of it is one pull request (FR-009).
 
 ## Local validation
 
-(T008)
+Commit `2c2dbd7` (the code head; later commits on this branch touch only `specs/016-ci-train-on-main/`).
+Machine: this session's cloud container. All numbers `measured`, 2026-12-09.
+
+| Environment | Command | Result | Duration |
+|---|---|---|---|
+| lint, format | `uv run ruff check src tests docs/_ext`; `uv run ruff format --check src tests docs/_ext` | all checks passed; 277 files formatted | — |
+| `test` 3.13 | `uv run --python 3.13 pytest tests/unit tests/contract tests/integration tests/layering -q` | 1015 passed, 0 failed, 10 skipped | 25.2 s |
+| `test` 3.14 | same, `--python 3.14` | 1015 passed, 0 failed, 10 skipped | 18.5 s |
+| `test` 3.15 | same, `--python 3.15` | 1015 passed, 0 failed, 10 skipped | 17.6 s |
+| `measure` 3.13 | `uv run --python 3.13 --extra verify pytest tests/verify tests/unit tests/contract -q` | 943 passed, 0 failed, 4 skipped | 13.7 s |
+| `measure` 3.14 | same, `--python 3.14` | 943 passed, 0 failed, 4 skipped | 12.2 s |
+| `extras-window` | the job's two shell steps, run by hand | verify alone on 3.14: 115 MiB, 14 packages; no runtime on 3.15; `quantize` exit 4 | 3 s |
+| `train` 3.13, `train,verify` | `python -m pytest tests -q` in a venv with `-e ".[train,verify]" pytest packaging` | **1298 passed, 0 failed, 15 skipped** | 1252.8 s (20:52) |
+
+Not run locally: `clean-environment` and `install-budget` (unchanged jobs; they run on this PR).
+
