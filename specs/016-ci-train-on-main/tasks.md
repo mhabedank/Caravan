@@ -46,7 +46,7 @@
       head commit, including the whole suite with `train,verify` on 3.13; record each environment
       as in `data-model.md` (Local-validation record: commit, environment, command, result,
       duration, machine) under "Local validation" below, labelled `measured`.
-- [ ] T009 [US3] Put the same record in the pull request description under `## Local validation`.
+- [X] T009 [US3] Put the same record in the pull request description under `## Local validation`.
 
 ## Phase 6: User Story 4 — the constitution says what is done (P2)
 
@@ -62,7 +62,7 @@
 
 - [X] T012 Re-run the plan's constitution check against the result; read the amended constitution
       beside `ci.yml` (SC-005).
-- [ ] T013 Commit, push, open one draft PR with the local-validation record; after its CI run,
+- [X] T013 Commit, push, open one draft PR with the local-validation record; after its CI run,
       record the measured wall time and minutes of `ci.yml` on the PR (SC-001, SC-002).
 - [ ] T014 After the merge (not part of the PR): note the first `main` run with `train` (SC-003).
 
@@ -109,3 +109,19 @@ Machine: this session's cloud container. All numbers `measured`, 2026-12-09.
 
 Not run locally: `clean-environment` and `install-budget` (unchanged jobs; they run on this PR).
 
+
+## CI on the pull request (T013, `measured`, 2026-12-09)
+
+Run of `ci.yml` on head `1b40e8e`, against the last full run on `main` (push, 2026-12-08, with `train`):
+
+| | this PR | last `main` run |
+|---|---|---|
+| wall time, first job start to last job end | **27 s** | 801 s |
+| job time summed (ci.yml jobs) | **148 s** | 960 s |
+| per-job minutes rounded up, as GitHub bills them | 10 | 22 |
+| `train` | skipped | 801 s |
+| `extras-window` | 8 s, success | — (inside `train`) |
+
+SC-001 (under 2 minutes wall time): met. SC-002 (minutes down by at least 80 %): met for job time
+(−85 %). Counted in per-job rounded minutes the cut is −55 %, because every short job bills a full
+minute. The repository is public, so standard runners cost no paid minutes either way.
