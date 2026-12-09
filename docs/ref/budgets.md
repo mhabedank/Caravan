@@ -15,7 +15,7 @@ not measured is a warning, and warnings are read once (Principle V).
 | Python window of the `train` extra | narrower, stated and dated | 3.13 only | the `train` job in CI |
 | Published floor, and when it returns to 3.14 | recorded, with the condition that closes it | 3.13 — see below | the obligation below |
 | Weight of both extras together | recorded, not gated | **2,028 MiB** installed, 44 packages | printed by the `train` job in CI |
-| Weight of the `verify` extra alone | recorded, not gated | **121 MiB** installed, 14 packages | printed by the same job |
+| Weight of the `verify` extra alone | recorded, not gated | **121 MiB** installed, 14 packages | printed by the `extras-window` job in CI |
 | Python window of the `verify` extra | narrower than the project, stated and dated | 3.13 and 3.14 — no cp315 wheel | the `measure` matrix in CI |
 
 Measured on 2026-10-22 against `caravan_ml-0.1.0.dev1-py3-none-any.whl` in an empty environment with

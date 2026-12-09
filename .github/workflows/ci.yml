@@ -1,8 +1,8 @@
 name: ci
 
 # Documentation changes run nothing here (constitution 4.1.0, Resources & Cost Discipline): CI
-# minutes are spent where they verify code. A change that touches code runs everything, including
-# every test that reads a document, because those tests live in the suite this job runs.
+# minutes are spent where they verify code. A change that touches code runs every job below on its
+# pull request except `train`.
 #
 # No document is an exception any more. `README.md`, the entry guide and `docs/releases/**` used
 # to be, since tests read them — but the exception started the whole matrix, nine jobs and a
@@ -10,13 +10,22 @@ name: ci
 # `docs-checks.yml`, which runs them on one Python with no extras and also builds the site with
 # every warning an error. Editing a page is now cheaper AND better checked than before.
 #
-# One check is not in that workflow: executing the tutorial's parts needs the framework, so it stays
-# in the `train` job below. A change to the guide alone therefore does not execute it here; the
-# release workflow runs the guide against the published release before announcing it, and any
-# change that touches code brings the `train` job back.
+# `train` (feature 016): it takes 10 to 15 minutes, every other job well under one, and even a
+# change to `.gitignore` alone used to pay for it. It runs on a push to `main`, on a release tag
+# `v*` and on a manual start ("Run workflow", any branch), not on pull requests. Before a merge the
+# whole suite with both extras runs locally and is recorded in the pull request's description, as
+# the constitution's local validation requires. A training failure can therefore first show on
+# `main`; the owner accepted that on 2026-12-08, and a risky branch can be started here by hand.
+# The checks that need no training framework live in `extras-window` and run on pull requests.
+#
+# Executing the tutorial's parts needs the framework, so it stays in `train`. The release workflow
+# also runs the guide against the published release before announcing it.
 on:
   push:
     branches: [main]
+    # Path filters are not evaluated for tag pushes (GitHub Docs, workflow syntax): a release tag
+    # runs everything, `train` included.
+    tags: ["v*"]
     paths:
       - "**"
       - "!specs/**"
@@ -30,6 +39,7 @@ on:
       - "!docs/**"
       - "!**/*.md"
       - "!.specify/**"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -82,23 +92,17 @@ jobs:
       - run: uv python install ${{ matrix.python-version }}
       - run: uv run --python ${{ matrix.python-version }} --extra verify pytest tests/verify tests/unit tests/contract -q
 
-  train:
-    # The only job where a training framework exists. 3.13 only, because that is the
-    # extra's window (research R1). It runs the whole suite, since the framework is here.
+  extras-window:
+    # The checks of the extras' Python windows that need no training framework (feature 016):
+    # they used to ride in `train` and so ran only as often as it did. Here they run on every pull
+    # request, in well under a minute.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.3.2
-      - run: uv python install 3.13
-      - name: install the project with both extras
+      - run: uv python install 3.14 3.15
+      - name: record what the verify extra weighs alone
         run: |
-          uv venv --python 3.13 /tmp/train
-          VIRTUAL_ENV=/tmp/train uv pip install -e ".[train,verify]" pytest
-      - name: record what each extra weighs
-        run: |
-          bytes=$(du -sb /tmp/train/lib | cut -f1)
-          printf 'train+verify: %d MiB installed, %d packages\n' \
-            $(( bytes / 1024 / 1024 )) "$(VIRTUAL_ENV=/tmp/train uv pip list | tail -n +3 | wc -l)"
           uv venv --python 3.14 /tmp/verify-only
           VIRTUAL_ENV=/tmp/verify-only uv pip install -e ".[verify]"
           bytes=$(du -sb /tmp/verify-only/lib | cut -f1)
@@ -117,6 +121,27 @@ jobs:
           if [ "${code:-0}" != "4" ]; then
             echo "expected exit 4 on a Python with no runtime, got ${code:-0}"; exit 1
           fi
+
+  train:
+    # The only job where a training framework exists. 3.13 only, because that is the
+    # extra's window (research R1). It runs the whole suite, since the framework is here.
+    # Not on pull requests (feature 016): on `main`, on a release tag, and by hand. The pre-merge
+    # run is the local validation recorded in the pull request.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.2
+      - run: uv python install 3.13
+      - name: install the project with both extras
+        run: |
+          uv venv --python 3.13 /tmp/train
+          VIRTUAL_ENV=/tmp/train uv pip install -e ".[train,verify]" pytest
+      - name: record what both extras weigh together
+        run: |
+          bytes=$(du -sb /tmp/train/lib | cut -f1)
+          printf 'train+verify: %d MiB installed, %d packages\n' \
+            $(( bytes / 1024 / 1024 )) "$(VIRTUAL_ENV=/tmp/train uv pip list | tail -n +3 | wc -l)"
       - name: the whole suite, with both extras present
         run: VIRTUAL_ENV=/tmp/train /tmp/train/bin/python -m pytest tests -q
 

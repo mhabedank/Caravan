@@ -1,7 +1,41 @@
 <!--
 Sync Impact Report
 ==================
-Version change: 4.4.0 → 4.5.0
+Version change: 4.5.0 → 4.6.0
+Bump rationale: MINOR. A merge gate is moved, not removed, and guidance on CI minutes is
+materially expanded. Source: the owner, 2026-12-08 (option 2 of 3, via the Release session), text
+approved 2026-12-09 (feature 016, specs/016-ci-train-on-main): the `train` job takes 10–15
+minutes while every other job takes under 30 seconds, and even a change to `.gitignore` alone
+paid for it.
+
+What changes: the pilot manifest still runs end to end before every merge of a change to a stage,
+but locally, as part of the local validation, and recorded in the pull request. Continuous
+integration runs it after the merge on `main`, on every release tag, and on a manual start.
+
+Accepted risk: a pull request whose training breaks can be merged green; the failure shows on
+`main` afterwards. The owner accepted this on 2026-12-08. It is kept small by the recorded local
+run, and the manual start lets a risky branch be trained in CI before its merge.
+
+Modified sections:
+- Development Workflow & Quality Gates: the gate before merging a change to a stage.
+- Resources & Cost Discipline: the local validation names the whole suite with every extra and
+  is recorded in the pull request; a new bullet says when the training job runs.
+
+Added sections: none. Removed sections: none.
+
+Unchanged on purpose: unit tests in CI before every merge; the layering test and the install
+budget before every merge (their jobs still run on pull requests); the gate before a framework
+release ("the pilot manifest runs green", run by the release workflow and by CI on the tag);
+the documentation rules; one pull request per feature; batching.
+
+Follow-up (done in the same pull request, feature 016):
+- .github/workflows/ci.yml: `train` gets `if: github.event_name != 'pull_request'`; `on.push`
+  gains `tags: ["v*"]`; `workflow_dispatch` is added; the 3.15 check and the verify-alone weight
+  move to a fast job `extras-window`.
+- docs/ref/budgets.md: the verify-alone weight is printed by `extras-window`.
+- tests/unit/test_workflow_triggers.py holds the wiring.
+
+Previous report: 4.4.0 → 4.5.0
 Bump rationale: MINOR. One bound of `init` in Principle XII is materially changed — it may write a
 second file, an `AGENTS.md`, under bounds of its own — and the extras budget is re-grouped back to
 the slots it had before v4.4.0. No principle is removed or redefined, no gate is loosened, and the
@@ -1061,8 +1095,14 @@ These choices are architectural and apply until amended with a stated rationale:
   spending limit at or below it.
 - Continuous-integration minutes are a cost and are spent where they verify code:
   - one pull request per feature, opened when its implementation is built and the local validation
-    (lint, format, the whole suite in the environments of the CI matrix) has passed. Spec, plan,
-    tasks and analysis are committed and pushed to the feature branch without a pull request;
+    has passed: lint, format, the whole suite in the environments of the CI matrix, and the whole
+    suite with every extra on the training extra's Python, which runs the pilot end to end. The
+    pull request's description records the local validation for its head commit — per environment
+    the command, the passed, failed and skipped counts and the duration, labelled `measured`. Spec,
+    plan, tasks and analysis are committed and pushed to the feature branch without a pull request;
+  - the job that installs the training framework runs on a push to `main`, on a release tag and on
+    a manual start, not on pull requests. Every other job that verifies code runs on pull requests.
+    A check that needs no training framework is not kept in that job;
   - a change that touches only documentation MUST NOT start the framework test matrix — the jobs
     that verify code on every supported Python, with and without each extra. Specs, plans, tasks
     and analyses, and this constitution, start nothing at all; they ride with the feature they
@@ -1081,8 +1121,11 @@ These choices are architectural and apply until amended with a stated rationale:
 
 - Every spec and every plan MUST list the principles it touches and state how it complies. The
   plan's constitution check MUST be verified before design work and again after it.
-- Gate before merging a change to a stage: unit tests for the changed behaviour pass, and the
-  pilot manifest runs end to end through every implemented stage in continuous integration.
+- Gate before merging a change to a stage: unit tests for the changed behaviour pass in
+  continuous integration, and the pilot manifest runs end to end through every implemented stage
+  in the local validation, recorded in the pull request. Continuous integration runs the pilot end
+  to end again on `main` after the merge, on every release tag, and on a manual start for any
+  branch. A failure there is a defect, fixed before the next release.
 - Gate before merging any change: the layering test passes (no training framework reachable from
   the core) and the install budget holds (Principle XII).
 - Gate before adding a dependency or an extra: the spec names what it replaces, why the code
@@ -1122,4 +1165,4 @@ These choices are architectural and apply until amended with a stated rationale:
   touches. Non-compliance blocks the gate in question until it is resolved or justified as a
   documented deviation.
 
-**Version**: 4.5.0 | **Ratified**: 2026-10-22 | **Last Amended**: 2026-11-27
+**Version**: 4.6.0 | **Ratified**: 2026-10-22 | **Last Amended**: 2026-12-09
