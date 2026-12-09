@@ -7,13 +7,13 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Present the amendment text in `specs/016-ci-train-on-main/contracts/amendment.md`
+- [X] T001 Present the amendment text in `specs/016-ci-train-on-main/contracts/amendment.md`
       to the owner and record the answer (approved / changed) in this file under "Owner decisions".
       Blocks T010 only.
 
 ## Phase 2: Foundational
 
-- [ ] T002 Write `tests/unit/test_workflow_triggers.py` holding points 1–6 of
+- [X] T002 Write `tests/unit/test_workflow_triggers.py` holding points 1–6 of
       `specs/016-ci-train-on-main/contracts/ci-triggers.md`; run it against today's
       `.github/workflows/ci.yml` and see it fail.
 
@@ -21,9 +21,9 @@
 
 **Independent test**: `contracts/ci-triggers.md` row "pull_request, code touched".
 
-- [ ] T003 [US1] In `.github/workflows/ci.yml`, give `train` the condition
+- [X] T003 [US1] In `.github/workflows/ci.yml`, give `train` the condition
       `if: github.event_name != 'pull_request'` (research R2).
-- [ ] T004 [US1] In `.github/workflows/ci.yml`, add job `extras-window` (Python 3.14 and 3.15 via
+- [X] T004 [US1] In `.github/workflows/ci.yml`, add job `extras-window` (Python 3.14 and 3.15 via
       uv, no `train` extra) and move into it, verbatim, the verify-alone weight from "record what
       each extra weighs" and the step "the verify extra does not resolve on 3.15 …"; `train` keeps
       the `train+verify` weight (research R3, FR-004).
@@ -32,12 +32,12 @@
 
 **Independent test**: `contracts/ci-triggers.md` rows push/tag/dispatch.
 
-- [ ] T005 [US2] In `.github/workflows/ci.yml`, add `tags: ["v*"]` under `on.push` and an empty
+- [X] T005 [US2] In `.github/workflows/ci.yml`, add `tags: ["v*"]` under `on.push` and an empty
       `workflow_dispatch:`; `paths` lists unchanged (research R1, FR-002, FR-003).
-- [ ] T006 [US2] Rewrite the header comment of `.github/workflows/ci.yml` and the comment of the
+- [X] T006 [US2] Rewrite the header comment of `.github/workflows/ci.yml` and the comment of the
       `train` job: when `train` runs, why, and that the pre-merge training is recorded in the PR's
       local validation (FR-008).
-- [ ] T007 [US2] Run `tests/unit/test_workflow_triggers.py` and `tests/unit/test_workflow_shell.py`:
+- [X] T007 [US2] Run `tests/unit/test_workflow_triggers.py` and `tests/unit/test_workflow_shell.py`:
       both green.
 
 ## Phase 5: User Story 3 — the training is run before the merge and recorded (P2)
@@ -50,12 +50,12 @@
 
 ## Phase 6: User Story 4 — the constitution says what is done (P2)
 
-- [ ] T010 [US4] After T001's approval, write the approved text into
+- [X] T010 [US4] After T001's approval, write the approved text into
       `.specify/memory/constitution.md`: the merge gate in Development Workflow & Quality Gates,
       the local-validation bullet and the new training-job bullet in Resources & Cost Discipline,
       the Sync Impact Report prepended (the current report becomes "Previous report"), version =
       next MINOR after `main` as checked right before the commit, Last Amended = that date (FR-005, FR-006).
-- [ ] T011 [P] [US4] In `docs/ref/budgets.md`, the verify-alone weight row names the
+- [X] T011 [P] [US4] In `docs/ref/budgets.md`, the verify-alone weight row names the
       `extras-window` job instead of "the same job" (research R6, FR-010).
 
 ## Phase 7: Polish
@@ -82,7 +82,14 @@ compliant. All of it is one pull request (FR-009).
 
 ## Owner decisions
 
-(T001)
+- 2026-12-08: option 2 of 3 (train off pull requests), MINOR amendment, one PR (via the Release
+  session).
+- 2026-12-08, clarify: the framework-free checks go to their own fast job; the record lives in the
+  PR description.
+- 2026-12-09, T001: amendment text approved as proposed. Written as 4.5.0 → 4.6.0, since PR #30
+  (feature 015) had taken `main` to 4.5.0 in the meantime (Features' notice of 2026-12-08).
+- Rebase onto `main` 2026-12-09: feature 015 had removed the `authoring` job; the workflow change
+  was re-applied on top, and the spec documents count five fast jobs instead of six.
 
 ## Local validation
 

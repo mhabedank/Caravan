@@ -26,7 +26,7 @@ lists as they are.
 
 **Decision**: a job-level condition, `if: github.event_name != 'pull_request'`.
 
-**Rationale**: one line, readable, and it leaves the six fast jobs untouched (FR-003). A job skipped
+**Rationale**: one line, readable, and it leaves the five fast jobs untouched (FR-003). A job skipped
 by its condition is reported as *skipped*, not pending, and GitHub counts a skipped job as passing
 for a required status check, so a branch rule naming `train` (if one exists) does not block merges.
 
@@ -100,6 +100,6 @@ pull request or that local validation is only the CI matrix:
 
 This feature touches `.github/workflows/ci.yml` and adds a test, so it is a code change and the
 local validation applies in its amended form: lint, format, the `test` suite on 3.13/3.14/3.15,
-the `measure` suite on 3.13/3.14, the `authoring` suite, and the whole suite with
+the `measure` suite on 3.13/3.14, and the whole suite with
 `train,verify` on 3.13. Run in this session's cloud container (local compute, Principle/Resources
 first tier); results recorded `measured` in tasks.md and the PR description.

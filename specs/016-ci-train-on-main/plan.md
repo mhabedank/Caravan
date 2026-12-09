@@ -32,7 +32,7 @@ the merge and from CI after it — the amendment goes to the owner for approval 
 **Performance Goals**: a pull request's `ci.yml` run under 2 minutes wall time (SC-001); minutes
 down by at least 80 % (SC-002).
 
-**Constraints**: the six fast jobs unchanged (FR-003); amendment approved by the owner before it is
+**Constraints**: the five fast jobs unchanged (FR-003); amendment approved by the owner before it is
 written (FR-005); one pull request (FR-009).
 
 **Scale/Scope**: one workflow file, one new test, one constitution amendment, one row in

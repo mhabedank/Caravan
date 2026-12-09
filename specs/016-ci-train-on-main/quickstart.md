@@ -19,7 +19,6 @@ done
 for py in 3.13 3.14; do
   uv run --python $py --extra verify pytest tests/verify tests/unit tests/contract -q
 done
-uv run --python 3.13 --extra authoring pytest tests/tui -q
 uv venv --python 3.13 /tmp/train && VIRTUAL_ENV=/tmp/train uv pip install -e ".[train,verify]" pytest
 VIRTUAL_ENV=/tmp/train /tmp/train/bin/python -m pytest tests -q
 ```

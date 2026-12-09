@@ -4,7 +4,7 @@ Version number: **not fixed here.** On 2026-12-08 `main` is at 4.4.0, PR #30 (fe
 to 4.5.0, and feature 020 brings another MINOR. This amendment takes the next MINOR after whatever
 `main` holds when this branch is rebased for its merge; written below as `4.N.0 → 4.(N+1).0`.
 
-Status: **proposed** — not yet in `.specify/memory/constitution.md`.
+Status: **approved by the owner 2026-12-09 and written into `.specify/memory/constitution.md` as 4.5.0 → 4.6.0** (main was at 4.5.0 after PR #30).
 
 ## 1. Development Workflow & Quality Gates — the merge gate for a stage
 
@@ -44,7 +44,7 @@ Proposed:
 ## 3. Sync Impact Report (prepended; the 4.4.0 report becomes "Previous report")
 
 ```text
-Version change: 4.N.0 → 4.(N+1).0   (filled in at the rebase before merge)
+Version change: 4.5.0 → 4.6.0
 Bump rationale: MINOR. A merge gate is moved, not removed, and guidance on CI minutes is
 materially expanded. Source: the owner, 2026-12-08 (option 2 of 3, via the Release session):
 the `train` job takes 10–15 minutes while every other job takes under 30 seconds, and even a

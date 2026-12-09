@@ -17,8 +17,8 @@ owner accepts that a training failure becomes visible only on main."
 
 ## Context
 
-`ci.yml` runs seven jobs on every pull request that touches anything but documentation. Six of
-them finish in well under a minute. The seventh, `train`, installs the training framework and runs
+`ci.yml` runs six jobs on every pull request that touches anything but documentation. Five of
+them finish in well under a minute. The sixth, `train`, installs the training framework and runs
 the whole suite with both extras, the pilot manifest end to end through every stage among it; it
 takes 10–15 minutes and so sets the wall time and most of the minutes of every run. The file filter
 excludes documentation only, so a one-line change to `.gitignore`, a workflow comment or
@@ -51,7 +51,7 @@ training is run locally before the merge and its result is written down where a 
 
 The owner (or a session working for them) opens or updates a pull request that touches code. The
 fast checks — lint, format, the default suite on every supported Python, the verify suite, the
-authoring suite, the clean environment, the install budget — run and report. The training job does
+window of the extras, the clean environment, the install budget — run and report. The training job does
 not start.
 
 **Why this priority**: this is the cost the owner wants removed; every other story serves it.

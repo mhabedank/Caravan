@@ -1,13 +1,13 @@
 # Contract: when each job of `ci.yml` runs
 
-| Event | file filter | lint | test (3.13–3.15) | measure | authoring | clean-environment | install-budget | extras-window | train |
-|---|---|---|---|---|---|---|---|---|---|
-| `pull_request`, code touched | yes | run | run | run | run | run | run | run | **skipped** |
-| `pull_request`, documentation only | yes | — | — | — | — | — | — | — | — |
-| `push` to `main`, code touched | yes | run | run | run | run | run | run | run | run |
-| `push` to `main`, documentation only | yes | — | — | — | — | — | — | — | — |
-| `push` of tag `v*` | **not applied** | run | run | run | run | run | run | run | run |
-| `workflow_dispatch`, any branch | none | run | run | run | run | run | run | run | run |
+| Event | file filter | lint | test (3.13–3.15) | measure | clean-environment | install-budget | extras-window | train |
+|---|---|---|---|---|---|---|---|---|
+| `pull_request`, code touched | yes | run | run | run | run | run | run | **skipped** |
+| `pull_request`, documentation only | yes | — | — | — | — | — | — | — |
+| `push` to `main`, code touched | yes | run | run | run | run | run | run | run |
+| `push` to `main`, documentation only | yes | — | — | — | — | — | — | — |
+| `push` of tag `v*` | **not applied** | run | run | run | run | run | run | run |
+| `workflow_dispatch`, any branch | none | run | run | run | run | run | run | run |
 
 "—": the workflow does not start. "skipped": the run starts and `train` is reported as skipped by
 its condition, which GitHub treats as passing for a required check.
