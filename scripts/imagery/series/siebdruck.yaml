@@ -104,13 +104,17 @@ themes:
     # came out absurd) and a lowered barrier (the prompt said "level crossing", so the model drew
     # railway tracks under it and the picture read as a level crossing, not a refusal). Both lessons
     # are the same one: this style draws vehicles, roads, buildings and landscape well, and mechanism
-    # and size comparisons badly. A bridge the lorry is too tall for is only shapes.
+    # and size comparisons badly.
+    # Rejected a third time on 2026-12-09: a lorry at a bridge too low for it (rounds/part4-lorry,
+    # seeds 396297-396300). All four bridges were unbelievable; a bridge drawn to be "too low" is a
+    # size comparison again. So the picture no longer compares anything: the ferry is full and leaves,
+    # and the lorry stays on the quay. Only vehicles, water and landscape.
     - id: the-load-that-will-not-fit
       aspect: "16:9"
       placement: part 4 of the tutorial, when it does not fit
-      prompt: a small deep navy box lorry stopped on an empty country road immediately in front of a low stone bridge crossing over the road, the roof of the lorry clearly higher than the arched opening it would have to pass under, the arch of the bridge orange-yellow, flat fields running to the horizon, long morning shadows
-      scene: A lorry stopped at a low bridge whose arch it is too tall to pass under
-      alt: A small navy box lorry has stopped on an empty country road at a low stone bridge; its roof stands higher than the orange-yellow arch it would have to pass under
+      prompt: a small car ferry pulling away from a stone quay across a calm wide river, its open deck full of small deep navy cars and vans, on the empty quay behind it a single orange-yellow box lorry left standing alone at the top of the slipway, the far riverbank with low hills and poplars, long morning shadows on the water
+      scene: A full ferry leaving the quay while one lorry stays behind
+      alt: A small car ferry, its deck full, pulls away across a calm river; on the empty quay behind it a single orange-yellow lorry is left standing
 
   # The budget and its verdict. Principle V: a budget is a gate, not a warning.
   gate:
