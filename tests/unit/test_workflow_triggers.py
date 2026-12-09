@@ -52,7 +52,8 @@ def test_train_does_not_run_on_pull_requests() -> None:
 
 
 def test_no_other_job_is_conditional() -> None:
-    conditional = [name for name, job in workflow()["jobs"].items() if name != "train" and "if" in job]
+    jobs = workflow()["jobs"]
+    conditional = [name for name, job in jobs.items() if name != "train" and "if" in job]
     assert conditional == []
 
 
